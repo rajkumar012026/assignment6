@@ -1,0 +1,78 @@
+'''
+The program is written to create a calculator
+'''
+import tkinter as tk
+import tkinter.font as tf
+
+window = tk.Tk()
+window.title('Calculator')
+window.minsize(200,300)
+cus_font = tf.Font(family='Helvetica', size=20, weight='bold')
+user_input = tk.Entry(width=17, font = cus_font)
+user_input.pack()
+def clear():
+   user_input.delete(len(user_input.get()) - 1, 'end')
+def cmd_num(x):
+   result = user_input.get()
+   if x == '=':
+      try:
+        f_value = eval(result)
+        user_input.insert('end', str(x) + str(f_value))
+      except Exception as e:
+         user_input.insert('end', "Error")
+   else:
+      user_input.insert('end', string=str(x))
+
+b1 = tk.Button(width=2,height=1, font = cus_font, text='1', command=lambda:cmd_num('1'))
+b1.pack()
+b1.place(x=10,y=70)
+b2 = tk.Button(width=2,height=1, font = cus_font, text='2', command=lambda:cmd_num('2'))
+b2.pack()
+b2.place(x=70,y=70)
+b3 = tk.Button(width=2,height=1, font = cus_font, text='3', command=lambda:cmd_num('3'))
+b3.pack()
+b3.place(x=130,y=70)
+b4 = tk.Button(width=2,height=1, font = cus_font, text='4', command=lambda:cmd_num('4'))
+b4.pack()
+b4.place(x=10,y=115)
+b5 = tk.Button(width=2,height=1, font = cus_font, text='5', command=lambda:cmd_num('5'))
+b5.pack()
+b5.place(x=70,y=115)
+b6 = tk.Button(width=2,height=1, font = cus_font, text='6', command=lambda:cmd_num('6'))
+b6.pack()
+b6.place(x=130,y=115)
+b7 = tk.Button(width=2,height=1, font = cus_font, text='7', command=lambda:cmd_num('7'))
+b7.pack()
+b7.place(x=10,y=160)
+b8 = tk.Button(width=2,height=1, font = cus_font, text='8', command=lambda:cmd_num('8'))
+b8.pack()
+b8.place(x=70,y=160)
+b9 = tk.Button(width=2,height=1, font = cus_font, text='9', command=lambda:cmd_num('9'))
+b9.pack()
+b9.place(x=130,y=160)
+b0 = tk.Button(width=2,height=1, font = cus_font, text='0', command=lambda:cmd_num('0'))
+b0.pack()
+b0.place(x=10,y=205)
+bdec = tk.Button(width=2,height=1, font = cus_font, text='.', command=lambda:cmd_num('.'))
+bdec.pack()
+bdec.place(x=70,y=205)
+bequal = tk.Button(width=2,height=1, font = cus_font, text='=', command=lambda:cmd_num('='))
+bequal.pack()
+bequal.place(x=130,y=205)
+bplus = tk.Button(width=2,height=1, font = cus_font, text='+', command=lambda:cmd_num('+'))
+bplus.pack()
+bplus.place(x=190,y=70)
+bminus = tk.Button(width=2,height=1, font = cus_font, text='-', command=lambda:cmd_num('-'))
+bminus.pack()
+bminus.place(x=190,y=115)
+bmultiply = tk.Button(width=2,height=1, font = cus_font, text='x', command=lambda:cmd_num('*'))
+bmultiply.pack()
+bmultiply.place(x=190,y=160)
+bdev = tk.Button(width=2,height=1, font = cus_font, text='/', command=lambda:cmd_num('/'))
+bdev.pack()
+bdev.place(x=190,y=205)
+bclear = tk.Button(width=14,height=1, font = cus_font, text='Clear', command=lambda:clear())
+bclear.pack()
+bclear.place(x=10,y=250)
+
+window.mainloop()
